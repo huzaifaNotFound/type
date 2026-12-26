@@ -1,10 +1,33 @@
 <!doctype html>
 <html>
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="/src/style.css" rel="stylesheet">
-</head>
-<body>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/src/style.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-paper text-white">
+    <div class="absolute top-0 left-0 px-[7.3vw] py-[6vh]">
+      <h1 class="text-4xl text-ink font-extrabold font-sans">type.</h1>
+    </div>
+
+    <main class=" w-full max-w-250 h-svh mx-auto pt-[min(25svh,290px)] pb-10 ">
+
+      <div id="toolbar" class="bg-toolbar flex py-1.5 pl-5 pr-1.5 rounded-2xl text-[15px] font-bold items-center justify-center gap-1
+            w-fit mx-auto">
+        <span class="font-sans text-ink/60">time</span>
+        <span class="font-sans text-ink/60">|</span>
+        <button class="hover:bg-ink/5 transition-colors duration-150 active:translate-y-px cursor-pointer font-sans text-ink/60 rounded-[10px] px-5 py-2">15s</button>
+        <button class="hover:bg-ink/5 transition-colors duration-150 active:translate-y-px cursor-pointer font-sans text-white rounded-[10px] px-5 py-2 bg-ink/7">30s</button>
+        <button class="hover:bg-ink/5 transition-colors duration-150 active:translate-y-px cursor-pointer font-sans text-ink/60 rounded-[10px] px-5 py-2">60s</button>
+        <button class="hover:bg-ink/5 transition-colors duration-150 active:translate-y-px cursor-pointer font-sans text-ink/60 rounded-[10px] px-5 py-2">120s</button>
+      </div>
+
+      <div>30s</div>
+      <div>on clear days the mountains seem close enough to touch</div>
+      <div>Start typing to begin</div>
+    </main>
+  </body>
 </html>
