@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet" />
   </head>
-  <body class="bg-paper text-white">
+  <body class="bg-paper">
     <div class="absolute top-0 left-0 px-[7.3vw] py-[6vh]">
       <h1 class="text-4xl text-ink font-extrabold font-sans">type.</h1>
     </div>
@@ -20,14 +20,21 @@
         <span class="font-sans text-ink/60">time</span>
         <span class="font-sans text-ink/60">|</span>
         <button class="hover:bg-ink/5 transition-colors duration-150 active:translate-y-px cursor-pointer font-sans text-ink/60 rounded-[10px] px-5 py-2">15s</button>
-        <button class="hover:bg-ink/5 transition-colors duration-150 active:translate-y-px cursor-pointer font-sans text-white rounded-[10px] px-5 py-2 bg-ink/7">30s</button>
+        <button class="hover:bg-ink/5 transition-colors duration-150 active:translate-y-px cursor-pointer font-sans text-ink rounded-[10px] px-5 py-2 bg-ink/7">30s</button>
         <button class="hover:bg-ink/5 transition-colors duration-150 active:translate-y-px cursor-pointer font-sans text-ink/60 rounded-[10px] px-5 py-2">60s</button>
         <button class="hover:bg-ink/5 transition-colors duration-150 active:translate-y-px cursor-pointer font-sans text-ink/60 rounded-[10px] px-5 py-2">120s</button>
       </div>
 
-      <div>30s</div>
-      <div>on clear days the mountains seem close enough to touch</div>
+      <div class="font-sans text-ink text-[32px] font-semibold text-right mt-[5svh] mb-[2svh]">30s</div>
+
+      <div id="canvas" class="relative text-ink/55 text-[30px] font-reading">
+        <span class="absolute bg-ink h-8 w-0.5"></span>
+        <span>moons </span><span>moons </span><span>moons </span><span>moons </span><span>moons </span><span>moons </span><span>moons </span><span>moons </span><span>moons </span><span>moons </span><span>moons </span><span>moons </span><span>moons </span><span>moons </span><span>moons </span>
+      </div>
+
       <div>Start typing to begin</div>
     </main>
+
+    <script type="module" src="/src/js/main.js"></script>
   </body>
 </html>
