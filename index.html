@@ -6,7 +6,7 @@
     <link href="/src/style.css" rel="stylesheet" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link 
+    <link
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Manrope:wght@200..800&display=swap"
       rel="stylesheet"
     />
@@ -47,9 +47,12 @@
 
       <div class="font-sans text-ink text-[32px] font-semibold text-right mt-[5svh] mb-[2svh]">30s</div>
 
-      <div class="relative text-ink/55 text-[30px] font-reading leading-14 ">
-        <div id="container" class="flex flex-wrap gap-x-4"></div>
-        <span id="cursor" class="absolute bg-ink h-8 w-0.5 mt-3"></span>
+      <div class="relative text-ink/55 text-[30px] font-reading leading-14">
+        <div id="container" class="flex flex-wrap gap-x-4 overflow-hidden relative"></div>
+        <span
+          id="cursor"
+          class="absolute top-0 left-0 bg-ink h-8 w-0.5 transition-transform duration-75 ease-out pointer-events-none"
+        ></span>
       </div>
 
       <div>Start typing to begin</div>

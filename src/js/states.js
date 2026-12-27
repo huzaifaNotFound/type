@@ -4,8 +4,8 @@ export const state = {
 
   wordIndex: 0,
 
-  get charIndex(){
-    return this.wordIndex[this.typedWords]?.length ?? 0;
+  get charIndex() {
+    return this.typedWords[this.wordIndex]?.length ?? 0;
   },
 
   duration: 30,
@@ -17,8 +17,8 @@ export const state = {
 }
 
 export function resetStates (){
-    state.wordIndex = 0,
-    state.words = [],
+    state.wordIndex = 0
+    state.words = []
     state.typedWords = [];
 
     state.correctKeys = 0;

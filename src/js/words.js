@@ -27,3 +27,25 @@ export function renderWords (){
         container.appendChild(element)
     })
 }
+ 
+export function updateWords (index){
+    const element = container.children[index];
+
+    const target = state.words[index];
+    const typed = state.typedWords[index];
+
+    element.replaceChildren();
+
+    for(let i = 0; i < target.length ; i++){
+        const letter = document.createElement("span")
+
+        letter.textContent = target[i]
+
+        if(i < typed.length){
+            letter.className =
+                typed[i] === target[i] ? "text-ink" : "text-mistake";
+        }
+
+        element.appendChild(letter)
+    }
+}
