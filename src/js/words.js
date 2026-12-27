@@ -1,13 +1,29 @@
 import {sentences} from "./sentences.js"
 import {state} from "./states.js"
 
-
-function generateSentences( count=7 ){
+//generating paragraph
+function generateWords( count=7 ){
     return Array.from({length:count}, ()=>{
         const index = Math.floor(Math.random() * sentences.length)
         return sentences[index]
     })
+    .join(" ")
+    .split(" ")
 }
 
-const para = generateSentences().join(" ")
-console.log(para)
+
+//rendering
+const container = document.querySelector("#container")
+export function renderWords (){
+    container.replaceChildren()
+
+    state.words = generateWords()
+    state.typedWords = state.words.map(()=> "")
+
+    state.words.forEach(word=>{
+        const element = document.createElement("span")
+
+        element.textContent = word
+        container.appendChild(element)
+    })
+}
