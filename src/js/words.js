@@ -36,12 +36,12 @@ export function updateWords (index){
 
     element.replaceChildren();
 
-    for(let i = 0; i < target.length ; i++){
+    for(let i = 0; i < Math.max(target.length, typed.length) ; i++){ 
         const letter = document.createElement("span")
 
-        letter.textContent = target[i]
+        letter.textContent = target[i] ?? typed[i]
 
-        if(i < typed.length){
+        if(i < typed.length || index <state.wordIndex){
             letter.className =
                 typed[i] === target[i] ? "text-ink" : "text-mistake";
         }

@@ -15,7 +15,13 @@ document.addEventListener("keydown", (e)=>{
 
     e.preventDefault();
 
+    const previousIndex = state.wordIndex;
+
     handleKey(key);
+
+    if(previousIndex !== state.wordIndex){
+        updateWords(previousIndex);
+    }
 
     updateWords(state.wordIndex);
 

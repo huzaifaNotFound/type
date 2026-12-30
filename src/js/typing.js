@@ -9,7 +9,7 @@ function handleCharacters(key){
 function handleSpace (){
     const index = state.wordIndex
 
-    if (state.typedWords[index].lenght === 0 )return
+    if (state.typedWords[index].lenght === 0 )return  
     if (index >= state.words.length - 1) return;
 
     state.wordIndex++
