@@ -1,11 +1,12 @@
 import { renderWords, updateWords } from "./words.js";
-import { renderCursor } from "./cursor.js";
+import { renderCursor, updateScroll } from "./cursor.js";
 import { handleKey } from "./typing.js";
 import { state } from "./states.js";
 
 renderWords();
+updateScroll()
 renderCursor();
-
+  
 document.addEventListener("keydown", (e)=>{
     const key = e.key
 
@@ -24,6 +25,11 @@ document.addEventListener("keydown", (e)=>{
     }
 
     updateWords(state.wordIndex);
-
+    updateScroll()
     renderCursor();
+})
+
+window.addEventListener("resize", ()=>{
+    updateScroll,
+    updateCursor()
 })
