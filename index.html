@@ -12,10 +12,11 @@
     />
   </head>
   <body class="bg-paper">
-    <div class="absolute top-0 left-0 px-[7.3vw] py-[6vh]">
+    <div id="logo" class="absolute top-0 left-0 px-[7.3vw] py-[6vh]">
       <h1 class="text-4xl text-ink font-extrabold font-sans">type.</h1>
     </div>
 
+    <!--selector -->
     <main class="w-full max-w-250 h-svh mx-auto pt-[min(25svh,290px)] pb-10">
       <div
         id="toolbar"
@@ -24,32 +25,40 @@
         <span class="font-sans text-ink/60">time</span>
         <span class="font-sans text-ink/60">|</span>
         <button
-          class="hover:bg-ink/5 transition-colors duration-150 active:translate-y-px cursor-pointer font-sans text-ink/60 rounded-[10px] px-5 py-2"
+          data-time="15"
+          class="hover:bg-ink/5 transition-colors duration-150 active:translate-y-px cursor-pointer font-sans text-ink/60 rounded-[10px] px-5 py-2 aria-pressed:bg-ink/7 aria-pressed:text-ink"
         >
           15s
         </button>
         <button
-          class="hover:bg-ink/5 transition-colors duration-150 active:translate-y-px cursor-pointer font-sans text-ink rounded-[10px] px-5 py-2 bg-ink/7"
+          data-time="15"
+          aria-pressed="true"
+          class="hover:bg-ink/5 transition-colors duration-150 active:translate-y-px cursor-pointer font-sans text-ink/60 rounded-[10px] px-5 py-2 aria-pressed:bg-ink/7 aria-pressed:text-ink"
         >
           30s
         </button>
         <button
-          class="hover:bg-ink/5 transition-colors duration-150 active:translate-y-px cursor-pointer font-sans text-ink/60 rounded-[10px] px-5 py-2"
+          data-time="15"
+          class="hover:bg-ink/5 transition-colors duration-150
+         active:translate-y-px cursor-pointer font-sans
+         text-ink/60 rounded-[10px] px-5 py-2
+         aria-pressed:bg-ink/7 aria-pressed:text-ink"
         >
           60s
         </button>
         <button
-          class="hover:bg-ink/5 transition-colors duration-150 active:translate-y-px cursor-pointer font-sans text-ink/60 rounded-[10px] px-5 py-2"
+          data-time="15"
+          class="hover:bg-ink/5 transition-colors duration-150 active:translate-y-px cursor-pointer font-sans text-ink/60 rounded-[10px] px-5 py-2 aria-pressed:bg-ink/7 aria-pressed:text-ink"
         >
           120s
         </button>
       </div>
 
-      <div class="font-sans text-ink text-[32px] font-semibold text-right mt-[5svh] mb-[2svh]">30s</div>
+      <!-- timer -->
+      <div id="timer" class="font-sans text-ink text-[32px] font-semibold text-right mt-[5svh] mb-[2svh]">30s</div>
 
       <div class="overflow-hidden h-[3lh] text-ink/55 text-[30px] font-reading leading-14">
         <div id="scrollContainer" class="relative transition-transform duration-150 ease-out">
-
           <div id="container" class="flex flex-wrap gap-x-4 relative"></div>
           <span
             id="cursor"
@@ -58,7 +67,7 @@
         </div>
       </div>
 
-      <div>Start typing to begin</div>
+      <div id="hint" class="text-center text-ink/70 mt-14">Start typing to begin</div>
     </main>
 
     <script type="module" src="/src/js/main.js"></script>

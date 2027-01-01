@@ -16,3 +16,16 @@
   --text-countdown-sm--line-height: 1.2;
 }
 
+#logo,#toolbar,#hint {
+  transition:
+    opacity 200ms ease,
+    visibility 200ms ease;
+}
+
+body.running #logo,
+body.running #toolbar,
+body.running #hint {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}

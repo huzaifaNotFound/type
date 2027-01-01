@@ -9,6 +9,7 @@ export const state = {
   },
 
   duration: 30,
+  timeLeft: 30,
   status: "ready",
 
   correctKeys: 0,
@@ -25,5 +26,6 @@ export function resetStates (){
     state.totalKeys = 0;
 
     state.status = "ready";
+    state.timeLeft = state.duration;
     state.intervals = []
 }
