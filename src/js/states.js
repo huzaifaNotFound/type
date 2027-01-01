@@ -27,5 +27,7 @@ export function resetStates (){
 
     state.status = "ready";
     state.timeLeft = state.duration;
-    state.intervals = []
+    state.intervals = new Array(
+      state.duration / 3
+    ).fill(0)
 }
