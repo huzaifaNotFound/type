@@ -2,18 +2,62 @@ import { renderWords, updateWords, appendWords } from "./words.js";
 import { renderCursor, updateScroll } from "./cursor.js";
 import { handleKey } from "./typing.js";
 import { state, resetStates } from "./states.js";
-import { startTimer, stopTimer, renderTimer, getElapsedTime } from "./timer.js";
+import { startTimer, stopTimer, pauseTimer, resumeTimer, renderTimer, getElapsedTime } from "./timer.js";
 import { displayResults } from "./results.js";
 
 const testScreen = document.getElementById("testScreen")
 const resultScreen = document.getElementById("resultScreen")
 const restartBtn = document.getElementById("restartBtn")
+const hint = document.getElementById("hint");
+
+function hideUI(){
+  document.body.classList.add("running", "hide-mouse")
+}
+
+function showUI(){
+  document.body.classList.remove("running", "hide-mouse")
+}
 
 function startTest() {
   state.status = "running";
   state.intervals = new Array(state.duration / 3).fill(0);
-  document.body.classList.add("running");
   startTimer(finishTest);
+}
+
+function pauseTest(){
+  if (state.status !== "running") return
+
+  pauseTimer()
+
+  if (state.timeLeft === 0){
+    finishTest()
+    return
+  }
+
+  state.status = 'paused'
+
+  hint.textContent = "Continue typing to resume";
+  showUI()
+}
+
+function resumeTest(){
+  state.status = "running"
+  resumeTimer(finishTest)
+}
+
+function resetTest() {
+  stopTimer();
+  resetStates();
+
+  hint.textContent = "Start typing to begin";
+  showUI();
+  resultScreen.classList.add("hidden");
+  testScreen.classList.remove("hidden");
+
+  renderWords();
+  updateScroll();
+  renderCursor();
+  renderTimer();
 }
 
 function finishTest() {
@@ -24,27 +68,13 @@ function finishTest() {
 
   renderTimer();
 
-  document.body.classList.remove("running")
+  showUI();
   testScreen.classList.add("hidden")
   resultScreen.classList.remove("hidden")
   
-  displayResults()
-  restartBtn.focus()
+  displayResults()  
 }
 
-function resetTest() {
-  stopTimer();
-  resetStates();
-
-  document.body.classList.remove("running");
-  resultScreen.classList.add("hidden");
-  testScreen.classList.remove("hidden");
-
-  renderWords();
-  updateScroll();
-  renderCursor();
-  renderTimer();
-}
 
 resetTest();
 
@@ -67,7 +97,10 @@ document.addEventListener("keydown", (e) => {
     if (key === " " || key === "Backspace") return;
 
     startTest();
+  } else if(state.status === "paused"){
+    resumeTest()
   }
+  hideUI()
 
   const elapsed = getElapsedTime();
 
@@ -99,6 +132,13 @@ document.addEventListener("keydown", (e) => {
   updateWords(state.wordIndex);
   updateScroll();
   renderCursor();
+});
+
+window.addEventListener("mousemove", pauseTest);
+window.addEventListener("blur", pauseTest);
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) pauseTest();
 });
 
 window.addEventListener("resize", () => {

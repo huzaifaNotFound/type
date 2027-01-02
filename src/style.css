@@ -44,3 +44,7 @@ body.running #hint {
     animation: screen-in 180ms ease-out;
   }
 }
+
+body.hide-mouse,body.hide-mouse * {
+  cursor: none;
+}
