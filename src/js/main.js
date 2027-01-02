@@ -1,4 +1,4 @@
-import { renderWords, updateWords } from "./words.js";
+import { renderWords, updateWords, appendWords } from "./words.js";
 import { renderCursor, updateScroll } from "./cursor.js";
 import { handleKey } from "./typing.js";
 import { state, resetStates } from "./states.js";
@@ -88,7 +88,12 @@ document.addEventListener("keydown", (e) => {
   }
 
   if (previousIndex !== state.wordIndex) {
-    updateWords(previousIndex);
+    const remainingWords = state.words.length - state.wordIndex
+
+    if (remainingWords < 60 ){
+      appendWords()
+    }
+    updateWords(previousIndex)
   }
 
   updateWords(state.wordIndex);

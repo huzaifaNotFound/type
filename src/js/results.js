@@ -68,6 +68,6 @@ export function displayResults(){
     document.getElementById("wpm").textContent = wpm
     document.getElementById("accuracy").textContent= `${accuracy}%`
     document.getElementById("consistency").textContent= `${consistency}%`
-    document.getElementById("resultSummary").textContent= `${state.duration}% seconds · ${mistakes} ${mistakeLabel}`
+    document.getElementById("resultSummary").textContent= `${state.duration} seconds · ${mistakes} ${mistakeLabel}`
     
 }

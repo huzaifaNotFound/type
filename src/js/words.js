@@ -14,18 +14,32 @@ function generateWords( count=7 ){
 
 //rendering
 const container = document.querySelector("#container")
-export function renderWords (){
-    container.replaceChildren()
+export function renderWords() {
+  container.replaceChildren();
 
-    state.words = generateWords()
-    state.typedWords = state.words.map(()=> "")
+  state.words = [];
+  state.typedWords = [];
 
-    state.words.forEach(word=>{
+  appendWords();
+}   
+
+export function appendWords(){
+    const batch = generateWords(16)
+
+    const fragment = document.createDocumentFragment()
+
+    batch.forEach(word =>{
+        state.words.push(word)
+        state.typedWords.push("")
+
         const element = document.createElement("span")
 
         element.textContent = word
-        container.appendChild(element)
+        element.className = "whitespace-nowrap"
+
+        fragment.appendChild(element)
     })
+    container.appendChild(fragment)
 }
  
 export function updateWords (index){
