@@ -56,3 +56,18 @@ export function calculateConsistency() {
 
   return Math.round(Math.max(0, consistency));
 }
+
+export function displayResults(){
+    const wpm = calculateWPM()
+    const accuracy = calculateAccuracy()
+    const consistency = calculateConsistency()
+    const mistakes = state.totalKeys - state.correctKeys
+    const mistakeLabel = mistakes === 1 ? "mistake" : "mistakes";
+
+
+    document.getElementById("wpm").textContent = wpm
+    document.getElementById("accuracy").textContent= `${accuracy}%`
+    document.getElementById("consistency").textContent= `${consistency}%`
+    document.getElementById("resultSummary").textContent= `${state.duration}% seconds · ${mistakes} ${mistakeLabel}`
+    
+}

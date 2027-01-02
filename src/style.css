@@ -7,8 +7,8 @@
   --color-toolbar: #19191b;
 
   --font-sans: "Manrope", "Segoe UI", system-ui, sans-serif;
-  --font-display: "Jersey 10", "JetBrains Mono", monospace;
-  --font-reading: "JetBrains Mono", Consolas, monospace;
+  --font-display: "Jersey 10", "Roboto Mono", monospace;
+  --font-reading: "Roboto Mono", Consolas, monospace;
 
   --text-countdown: 2rem;
   --text-countdown--line-height: 1.2;
@@ -28,4 +28,19 @@ body.running #hint {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+}
+
+@keyframes screen-in {
+  from{
+    opacity:0
+  }
+  to{
+    opacity:1
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #testScreen,
+  #resultScreen {
+    animation: screen-in 180ms ease-out;
+  }
 }

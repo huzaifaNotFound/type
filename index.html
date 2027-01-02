@@ -7,67 +7,100 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Manrope:wght@200..800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap"
       rel="stylesheet"
     />
   </head>
   <body class="bg-paper">
-    <div id="logo" class="absolute top-0 left-0 px-[7.3vw] py-[6vh]">
+    <div id="logo" class="absolute top-0 left-0 px-[5vw] py-[6vh]">
       <h1 class="text-4xl text-ink font-extrabold font-sans">type.</h1>
     </div>
 
     <!--selector -->
-    <main class="w-full max-w-250 h-svh mx-auto pt-[min(25svh,290px)] pb-10">
-      <div
-        id="toolbar"
-        class="bg-toolbar flex py-1.5 pl-5 pr-1.5 rounded-2xl text-[15px] font-bold items-center justify-center gap-1 w-fit mx-auto"
-      >
-        <span class="font-sans text-ink/60">time</span>
-        <span class="font-sans text-ink/60">|</span>
-        <button
-          data-time="15"
-          class="hover:bg-ink/5 transition-colors duration-150 active:translate-y-px cursor-pointer font-sans text-ink/60 rounded-[10px] px-5 py-2 aria-pressed:bg-ink/7 aria-pressed:text-ink"
+    <main class="w-full min-h-svh px-[5vw] pt-[min(25svh,290px)] pb-10">
+      <section id="testScreen" class=" ">
+        <div
+          id="toolbar"
+          class="bg-toolbar flex py-1.5 pl-5 pr-1.5 rounded-2xl text-[15px] font-bold items-center justify-center gap-1 w-fit mx-auto"
         >
-          15s
-        </button>
-        <button
-          data-time="30"
-          aria-pressed="true"
-          class="hover:bg-ink/5 transition-colors duration-150 active:translate-y-px cursor-pointer font-sans text-ink/60 rounded-[10px] px-5 py-2 aria-pressed:bg-ink/7 aria-pressed:text-ink"
-        >
-          30s
-        </button>
-        <button
-          data-time="60"
-          class="hover:bg-ink/5 transition-colors duration-150
-         active:translate-y-px cursor-pointer font-sans
-         text-ink/60 rounded-[10px] px-5 py-2
-         aria-pressed:bg-ink/7 aria-pressed:text-ink"
-        >
-          60s
-        </button>
-        <button
-          data-time="120"
-          class="hover:bg-ink/5 transition-colors duration-150 active:translate-y-px cursor-pointer font-sans text-ink/60 rounded-[10px] px-5 py-2 aria-pressed:bg-ink/7 aria-pressed:text-ink"
-        >
-          120s
-        </button>
-      </div>
-
-      <!-- timer -->
-      <div id="timer" class="font-sans text-ink text-[32px] font-semibold text-right mt-[5svh] mb-[2svh]">30s</div>
-
-      <div class="overflow-hidden h-[3lh] text-ink/55 text-[30px] font-reading leading-14">
-        <div id="scrollContainer" class="relative transition-transform duration-150 ease-out">
-          <div id="container" class="flex flex-wrap gap-x-4 relative"></div>
-          <span
-            id="cursor"
-            class="absolute top-0 left-0 bg-ink h-8 w-0.5 transition-transform duration-75 ease-out pointer-events-none"
-          ></span>
+          <button
+            data-time="15"
+            class="hover:bg-ink/5 transition-colors duration-150 active:translate-y-px cursor-pointer font-sans text-ink/60 rounded-[10px] px-5 py-2 aria-pressed:bg-ink/7 aria-pressed:text-ink"
+          >
+            15s
+          </button>
+          <button
+            data-time="30"
+            aria-pressed="true"
+            class="hover:bg-ink/5 transition-colors duration-150 active:translate-y-px cursor-pointer font-sans text-ink/60 rounded-[10px] px-5 py-2 aria-pressed:bg-ink/7 aria-pressed:text-ink"
+          >
+            30s
+          </button>
+          <button
+            data-time="60"
+            class="hover:bg-ink/5 transition-colors duration-150 active:translate-y-px cursor-pointer font-sans text-ink/60 rounded-[10px] px-5 py-2 aria-pressed:bg-ink/7 aria-pressed:text-ink"
+          >
+            60s
+          </button>
+          <button
+            data-time="120"
+            class="hover:bg-ink/5 transition-colors duration-150 active:translate-y-px cursor-pointer font-sans text-ink/60 rounded-[10px] px-5 py-2 aria-pressed:bg-ink/7 aria-pressed:text-ink"
+          >
+            120s
+          </button>
         </div>
-      </div>
 
-      <div id="hint" class="text-center text-ink/70 mt-14">Start typing to begin</div>
+        <!-- timer -->
+        <div id="timer" class="font-sans text-ink text-[32px] font-bold mt-[2svh] mb-[2svh]">30s</div>
+
+        <div class="overflow-hidden h-[3lh] text-ink/55 text-[35px] font-reading leading-16">
+          <div id="scrollContainer" class="relative transition-transform duration-150 ease-out">
+            <div id="container" class="flex flex-wrap gap-x-4 relative"></div>
+            <span
+              id="cursor"
+              class="absolute top-0 left-0 bg-ink h-10 w-0.5 transition-transform duration-75 ease-out pointer-events-none"
+            ></span>
+          </div>
+        </div>
+
+        <div id="hint" class="text-center text-ink/70 mt-14">Start typing to begin</div>
+      </section>
+
+      <!-- result screen -->
+      <section id="resultScreen" class="hidden max-w-180 mx-auto px-5 text-center font-sans">
+        <h2>Your Results</h2>
+
+        <p id="resultSummary" class="text-ink/60 mt-4">30 seconds &bull; 0 mistakes</p>
+        <div class="grid grid-cols-3 border-y border-ink/15 py-10 my-10">
+          <!--wpm-->
+          <div>
+            <p id="wpm" class="text-3xl sm:text-5xl font-reading text-ink">0</p>
+            <p class="text-ink/60 mt-3 text-sm">WPM</p>
+          </div>
+
+          <!-- accuracy -->
+          <div>
+            <p id="accuracy" class="text-3xl sm:text-5xl font-reading text-ink">0%</p>
+
+            <p class="text-ink/60 mt-3 text-sm">Accuracy</p>
+          </div>
+
+          <!-- consistency -->
+          <div>
+            <p id="consistency" class="text-3xl sm:text-5xl font-reading text-ink">0%</p>
+
+            <p class="text-ink/60 mt-3 text-sm">Consistency</p>
+          </div>
+        </div>
+
+        <button
+          id="restartBtn"
+          class="bg-ink/5 hover:bg-ink/10 border border-ink/15 text-ink rounded-xl px-6 py-3 font-semibold cursor-pointer transition-colors duration-150 active:translate-y-px"
+        >
+          Try Again
+        </button>
+        <p class="text-ink/55 text-sm mt-5">Press ESC to restart</p>
+      </section>
     </main>
 
     <script type="module" src="/src/js/main.js"></script>

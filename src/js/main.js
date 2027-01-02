@@ -3,7 +3,11 @@ import { renderCursor, updateScroll } from "./cursor.js";
 import { handleKey } from "./typing.js";
 import { state, resetStates } from "./states.js";
 import { startTimer, stopTimer, renderTimer, getElapsedTime } from "./timer.js";
-import { calculateWPM, calculateAccuracy, calculateConsistency } from "./results.js";
+import { displayResults } from "./results.js";
+
+const testScreen = document.getElementById("testScreen")
+const resultScreen = document.getElementById("resultScreen")
+const restartBtn = document.getElementById("restartBtn")
 
 function startTest() {
   state.status = "running";
@@ -20,21 +24,12 @@ function finishTest() {
 
   renderTimer();
 
-  const wpm = calculateWPM();
-  const accuracy = calculateAccuracy();
-  const consistency = calculateConsistency();
-
-  console.table({
-    duration: state.duration,
-    totalKeys: state.totalKeys,
-    correctKeys: state.correctKeys,
-    mistakes: state.totalKeys - state.correctKeys,
-    wpm: wpm,
-    accuracy: accuracy + "%",
-    consistency: consistency + "%"
-  });
-
-  console.log("Intervals:", state.intervals);
+  document.body.classList.remove("running")
+  testScreen.classList.add("hidden")
+  resultScreen.classList.remove("hidden")
+  
+  displayResults()
+  restartBtn.focus()
 }
 
 function resetTest() {
@@ -42,6 +37,8 @@ function resetTest() {
   resetStates();
 
   document.body.classList.remove("running");
+  resultScreen.classList.add("hidden");
+  testScreen.classList.remove("hidden");
 
   renderWords();
   updateScroll();
@@ -100,7 +97,10 @@ document.addEventListener("keydown", (e) => {
 });
 
 window.addEventListener("resize", () => {
-  (updateScroll(), updateCursor());
+  if (state.status === "finished") return;
+
+  updateScroll();
+  renderCursor();
 });
 
 const buttons = document.querySelectorAll("#toolbar button");
@@ -120,3 +120,5 @@ buttons.forEach((button) => {
     button.blur();
   });
 });
+
+restartBtn.addEventListener("click", resetTest);
